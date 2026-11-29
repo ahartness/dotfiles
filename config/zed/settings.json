@@ -7,6 +7,7 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "cli_default_open_behavior": "existing_window",
   "agent_servers": {
     "codex-acp": {
       "default_config_options": {
@@ -37,6 +38,9 @@
   "minimap": {
     "show": "never"
   },
+  "scrollbar": {
+    "git_diff": true,
+  },
   "colorize_brackets": true,
   "tab_size": 2,
   "format_on_save": "off",
@@ -44,8 +48,9 @@
   "preferred_line_length": 120,
   "show_wrap_guides": true,
   "wrap_guides": [100, 120],
-  "ui_font_size": 16,
-  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "ui_font_size": 15,
+  // "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_family": ".ZedMono",
   "buffer_font_size": 14.0,
   "buffer_line_height": { "custom": 1.5714285714 }, // 22 px at a 14 px font size
   "buffer_font_features": {
@@ -57,8 +62,13 @@
   },
   "diff_view_style": "unified",
   "project_panel": {
-    "hide_hidden": true,
+    "hide_hidden": false,
     "dock": "left"
+  },
+  "git": {
+    "inline_blame": {
+      "location": "status_bar"
+    }
   },
   "git_panel": {
     "dock": "right"
