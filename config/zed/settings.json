@@ -57,6 +57,7 @@
   },
   "diff_view_style": "unified",
   "project_panel": {
+    "hide_hidden": true,
     "dock": "left"
   },
   "git_panel": {
