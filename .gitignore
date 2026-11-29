@@ -3,3 +3,4 @@
 **/monitors.**
 config/hypr/modules/monitors.lua
 /config/ghostty/local.ghostty
+config/zed/prompts/prompts-library-db.0.mdb/
