@@ -82,8 +82,10 @@ The desktop uses 16 without a local override. Reload Ghostty's configuration wit
 
 These configs are tuned for my workflow and machine, so they may assume tools, paths, or conventions that are specific to my setup.
 
+The previous Niri config is archived in [backups/niri](backups/niri).
+The [migration tracker](MIGRATION_README.md) records what to bring over from Omarchy.
+
 ## Future TODO Items
 
-- [x] Add in my Niri config as that will be my future daily driver
 - [ ] Update nvim config to work with new 0.12 update
 - [ ] Figure out how to symlink Zed and VSCode/VSCodium

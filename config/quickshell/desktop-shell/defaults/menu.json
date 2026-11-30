@@ -1,0 +1,13 @@
+{
+  "apps": { "icon": "󰀻", "label": "Applications", "provider": "apps" },
+  "settings": { "icon": "", "label": "Settings" },
+  "settings.audio": { "label": "Audio", "when": "command -v pavucontrol", "action": "pavucontrol" },
+  "settings.network": { "label": "Network", "when": "command -v nm-connection-editor", "action": "nm-connection-editor" },
+  "settings.bluetooth": { "label": "Bluetooth", "when": "command -v blueman-manager", "action": "blueman-manager" },
+  "system": { "icon": "", "label": "Session" },
+  "system.lock": { "label": "Lock", "when": "command -v swaylock", "action": "swaylock" },
+  "system.suspend": { "label": "Suspend", "when": "command -v swaylock && command -v systemctl", "action": "swaylock --daemonize && systemctl suspend" },
+  "system.logout": { "label": "Log Out", "action": "hyprctl dispatch 'hl.dsp.exit()'" },
+  "system.reboot": { "label": "Restart", "when": "command -v systemctl", "action": "systemctl reboot" },
+  "system.shutdown": { "label": "Shut Down", "when": "command -v systemctl", "action": "systemctl poweroff" }
+}

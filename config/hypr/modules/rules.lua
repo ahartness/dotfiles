@@ -25,6 +25,18 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "firefox-picture-in-picture",
+	match = {
+		class = "([fF]irefox|org.mozilla.firefox)",
+		initial_title = "Picture[- ]in[- ][Pp]icture",
+	},
+	float = true,
+	pin = true,
+	keep_aspect_ratio = true,
+	move = { "(monitor_w-window_w-40)", "(monitor_h*0.04)" },
+})
+
+hl.window_rule({
 	name = "fix-xwayland-drags",
 	match = {
 		class = "^$",
@@ -58,13 +70,6 @@ hl.window_rule({
 	match = { class = "hyprland-run" },
 	move = "20 monitor_h-120",
 	float = true,
-})
-
-hl.layer_rule({
-	name = "noctalia",
-	match = {
-		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)$",
-	},
 })
 
 hl.window_rule({

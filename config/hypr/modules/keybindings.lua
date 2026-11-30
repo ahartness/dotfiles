@@ -5,17 +5,11 @@
 
 local programs = require("modules.programs")
 local mainMod = "SUPER"
-local ipc = "noctalia msg "
+local shellIpc = "quickshell -c desktop-shell ipc call shell "
 
--- Launcher Commands
--- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
---
--- Legacy commands for the old noctalia-shell, I have since moved to a new IPC system in v5
--- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call launcher toggle"))
--- hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call sessionMenu toggle"))
-
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
-hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(shellIpc .. "apps"))
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd(shellIpc .. "session"))
+hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("swaylock"))
 
 -- Program Launching
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(programs.terminal))
@@ -43,11 +37,18 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", state 
 -- end, { description = "Toggle active window to maximized (scrolling)" })
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
--- Don't use this, I have the noctalia-shell sessionMenu that handles this better
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit())
 
 -- Screen shot using grim and slurp, then pipe to swappy for editing
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
+
+hl.bind("PRINT", hl.dsp.exec_cmd([[
+	region=$(slurp) || exit 0
+	[ -n "$region" ] || exit 0
+	image=$(mktemp) || exit 1
+	trap 'rm -f "$image"' EXIT
+	grim -g "$region" "$image" && wl-copy --type image/png < "$image"
+]]), { description = "Copy a screenshot region to the clipboard" })
 
 -- Window Management
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
