@@ -46,6 +46,9 @@
           "id": "omarchy.audio"
         },
         {
+          "id": "dotfiles.ai-tokens"
+        },
+        {
           "id": "omarchy.power"
         }
       ]

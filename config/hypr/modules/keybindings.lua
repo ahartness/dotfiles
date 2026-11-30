@@ -42,6 +42,14 @@ hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit())
 -- Screen shot using grim and slurp, then pipe to swappy for editing
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
 
+hl.bind("PRINT", hl.dsp.exec_cmd([[
+	region=$(slurp) || exit 0
+	[ -n "$region" ] || exit 0
+	image=$(mktemp) || exit 1
+	trap 'rm -f "$image"' EXIT
+	grim -g "$region" "$image" && wl-copy --type image/png < "$image"
+]]), { description = "Copy a screenshot region to the clipboard" })
+
 -- Window Management
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))

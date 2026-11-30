@@ -950,7 +950,6 @@ Item {
   // belongs. Empty until Hyprland reports one, which leaves panel routing on
   // its per-monitor fallback rather than guessing at an output.
   function focusedScreenName() {
-    if (NiriWorkspaces.available) return NiriWorkspaces.focusedOutput
     var monitor = Hyprland.focusedMonitor
     return monitor ? String(monitor.name || "") : ""
   }

@@ -25,6 +25,18 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "firefox-picture-in-picture",
+	match = {
+		class = "([fF]irefox|org.mozilla.firefox)",
+		initial_title = "Picture[- ]in[- ][Pp]icture",
+	},
+	float = true,
+	pin = true,
+	keep_aspect_ratio = true,
+	move = { "(monitor_w-window_w-40)", "(monitor_h*0.04)" },
+})
+
+hl.window_rule({
 	name = "fix-xwayland-drags",
 	match = {
 		class = "^$",

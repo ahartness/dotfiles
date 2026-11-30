@@ -1,9 +1,8 @@
-# Testing Quickshell on Niri and Hyprland
+# Testing Quickshell on Hyprland
 
-Run these checks from the root of the `dotfiles` checkout in a Linux Wayland
-session. Run the desktop checks once in Niri and once in Hyprland. See the
-[desktop-shell README](desktop-shell/README.md) for the required Quickshell
-version, modules, and desktop tools.
+Run these checks from the root of the `dotfiles` checkout in a Hyprland
+session. The [desktop-shell README](desktop-shell/README.md) lists the required
+Quickshell version, modules, and desktop tools.
 
 ## Try the checkout before linking
 
@@ -42,14 +41,9 @@ bash link-configs.sh quickshell
 ```
 
 The linker backs up any previous destination as `quickshell.bak.<timestamp>`.
-For Niri, parse the repository config before logging in. For Hyprland, check
-for config errors after logging in.
+Check for Hyprland config errors after logging in.
 
 ```bash
-# Niri
-niri validate --config "$PWD/config/niri/config.kdl"
-
-# Hyprland, from the running session
 hyprctl configerrors
 ```
 
@@ -74,11 +68,20 @@ Expect `ok` from `ping` and entries such as `omarchy.clock`,
 | Workspaces and outputs | With two monitors attached, click and scroll workspace controls on each bar. Check that the active workspace follows each output. Disconnect and reconnect an external monitor and confirm the bar follows it. |
 | Tray and notifications | Open a tray app's menu. Run `notify-send "Quickshell test" "Notification from the smoke test"` and confirm the toast appears. |
 | Audio, media, and brightness | Play media, then test volume up/down, mute, next or play/pause, and brightness on hardware with backlight controls. Check both the actual change and the bar status. |
-| Dock | Check that pinned apps launch. On Hyprland, check running-app grouping and fullscreen behavior. On Niri, running-app grouping and fullscreen-aware placement are still pending. |
+| Dock | Check that pinned apps launch. Check running-app grouping and fullscreen behavior. |
 | Lock and suspend | Save your work, then use Super+Alt+L and unlock successfully. After that passes, try **Suspend** from the session menu and verify that the session is locked when you resume. |
 | Wallpaper | If `DOTFILES_WALLPAPER` is set to an absolute image path in the compositor environment, confirm the image appears on each output. |
 
 ## Known gaps and reporting
+
+Quickshell scans installed application launchers at startup. Warnings about
+tab-indented `[Desktop Entry]` headers come from the installed `.desktop`
+files. Use `desktop-file-validate` to check affected launchers. If another
+notification daemon owns the session's notification service, Quickshell waits
+for it to release the service.
+
+Install `inotifywait` from `inotify-tools` if you want automatic reloads for
+local plugin edits. Plugins are still discovered at startup without the watcher.
 
 App removal, the clock's middle-click timezone picker, advanced power
 controls, clipboard history, and other optional widgets can require Omarchy

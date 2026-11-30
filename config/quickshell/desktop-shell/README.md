@@ -1,9 +1,9 @@
 # Quickshell desktop
 
-Niri and Hyprland launch the named `desktop-shell` config. Link it from the
-dotfiles checkout with `bash link-configs.sh quickshell` if the config directory
-isn't already linked. Run the full shell or the independent clock preview from
-a Linux Wayland session.
+Hyprland launches the named `desktop-shell` config. Link it from the dotfiles
+checkout with `bash link-configs.sh quickshell` if the config directory
+isn't already linked. Run the full shell from a Hyprland session. The independent
+clock preview can run in other Linux Wayland sessions.
 
 ```sh
 quickshell -n -c desktop-shell
@@ -40,9 +40,21 @@ Changes made by the shell are written to
 takes precedence once it exists. User plugins and menu overrides also live
 in that data directory.
 
-Niri workspaces use its IPC event stream. The dock lists pinned apps on Niri.
-Running-window grouping, fullscreen-aware dock placement, and other
-Hyprland-specific widgets still use the upstream Hyprland integration.
+Workspace controls, running-window grouping, and fullscreen-aware dock
+placement use the Hyprland integration.
+
+The **AI Tokens** widget shows today's locally recorded Codex tokens and
+refreshes every five minutes. Hover to see uncached input, cached tokens, and
+output separately. It uses Python 3.11+ and the local Codex session logs
+under `${CODEX_HOME:-$HOME/.codex}`. Python 3.14+ supports compressed logs.
+Usage is based on this machine's logs, with no account or API requests.
+
+If you saved a custom bar layout, add the widget to the running named instance
+while keeping your existing layout:
+
+```sh
+quickshell -c desktop-shell ipc call shell putBarWidget dotfiles.ai-tokens '{"section":"right"}'
+```
 
 Several bundled panels still expect Omarchy helpers or host services. In
 particular, system updates, theme selection, clipboard history, reminders,

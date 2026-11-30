@@ -83,6 +83,7 @@ Item {
   property var keybindingsEntries: []
   property var keybindingsOptions: []
   property bool keybindingsLoaded: false
+  property bool keybindingsHelperMissing: false
   property bool keybindingsRefreshPending: false
   property var displayRows: []
   property bool dmenuMultiple: false
@@ -1085,7 +1086,8 @@ Item {
     }
     root.keybindingsRefreshPending = false
     keybindingsProc.collected = ""
-    keybindingsProc.command = ["omarchy-menu-keybindings", "--records"]
+    keybindingsProc.command = ["sh", "-c",
+      "command -v omarchy-menu-keybindings >/dev/null 2>&1 || exit 127; exec omarchy-menu-keybindings --records"]
     keybindingsProc.running = true
   }
 
@@ -1267,6 +1269,7 @@ Item {
       onStreamFinished: keybindingsProc.collected = text
     }
     onExited: function(exitCode, exitStatus) {
+      root.keybindingsHelperMissing = exitCode === 127
       if (exitCode === 0 && exitStatus === 0 && keybindingsProc.collected.length > 0) {
         var firstLoad = !root.keybindingsLoaded
         if (keybindingsProc.collected !== root.keybindingsRaw) {
@@ -1921,7 +1924,9 @@ Item {
 
             Text {
               textFormat: Text.PlainText
-              text: root.filterText ? Commons.I18n.t("common.noMatchesFor").arg(root.filterText) : Commons.I18n.t("menu.nothingHere")
+              text: root.mode === "keybindings" && root.keybindingsHelperMissing
+                ? "Keybindings list requires omarchy-menu-keybindings"
+                : root.filterText ? Commons.I18n.t("common.noMatchesFor").arg(root.filterText) : Commons.I18n.t("menu.nothingHere")
               color: root.foreground
               opacity: 0.7
               font.family: root.fontFamily

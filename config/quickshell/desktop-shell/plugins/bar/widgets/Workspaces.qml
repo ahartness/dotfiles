@@ -14,13 +14,6 @@ BarWidget {
   // default/hypr/monitor-workspaces.lua). Each bar shows its own monitor's block,
   // numbered 1-10, and the one that monitor shows, whichever monitor has focus.
   readonly property int slots: 10
-  readonly property bool niri: NiriWorkspaces.available
-  readonly property var shellWindow: root.QsWindow.window
-  readonly property string outputName: shellWindow && shellWindow.screen ? shellWindow.screen.name : ""
-  readonly property var outputWorkspaces: niri ? NiriWorkspaces.workspaces
-    .filter(workspace => workspace.output === outputName)
-    .sort((left, right) => left.idx - right.idx) : []
-
   readonly property var monitor: {
     var window = root.QsWindow.window
     var screen = window ? window.screen : null
@@ -37,7 +30,6 @@ BarWidget {
   }
 
   function activeWorkspaceId() {
-    if (root.niri) return root.outputWorkspaces.find(workspace => workspace.is_active)?.id ?? -1
     return root.monitor && root.monitor.activeWorkspace ? root.monitor.activeWorkspace.id : -1
   }
 
@@ -48,7 +40,6 @@ BarWidget {
   }
 
   function workspaceById(id) {
-    if (root.niri) return root.outputWorkspaces.find(workspace => workspace.id === id) || null
     var values = Hyprland.workspaces.values
     for (var i = 0; i < values.length; i++) {
       if (values[i].id === id) return values[i]
@@ -61,7 +52,6 @@ BarWidget {
   // them come workspaces that are only visiting: those of a monitor that is
   // unplugged, which had no room to join this one's.
   function workspaceIds() {
-    if (root.niri) return root.outputWorkspaces.map(workspace => workspace.id)
     var base = root.block * root.slots
     var ids = [base + 1, base + 2, base + 3, base + 4, base + 5]
     var guests = []
@@ -87,9 +77,7 @@ BarWidget {
   }
 
   function focusWorkspace(id) {
-    if (root.niri) NiriWorkspaces.focus(id)
-    else if (Number.isSafeInteger(id)) root.dispatch("hl.dsp.focus({ workspace = " + id + " })")
-
+    if (Number.isSafeInteger(id)) root.dispatch("hl.dsp.focus({ workspace = " + id + " })")
   }
 
   // A wheel notch moves one entry along the row, and a touchpad adds up its
@@ -148,10 +136,10 @@ BarWidget {
         required property var modelData
 
         readonly property var workspace: root.workspaceById(modelData)
-        readonly property bool occupied: workspace !== null && (root.niri ? workspace.active_window_id != null : workspace.toplevels.values.length > 0)
+        readonly property bool occupied: workspace !== null && workspace.toplevels.values.length > 0
         readonly property bool shown: root.activeWorkspaceId() === modelData
-        readonly property int slot: root.niri && workspace ? workspace.idx : root.slotOf(modelData)
-        readonly property bool firstGuest: !root.niri && root.blockOf(modelData) !== root.block && index > 0 && root.blockOf(root.workspaceIds()[index - 1]) === root.block
+        readonly property int slot: root.slotOf(modelData)
+        readonly property bool firstGuest: root.blockOf(modelData) !== root.block && index > 0 && root.blockOf(root.workspaceIds()[index - 1]) === root.block
         required property int index
 
         // A gap sets visiting workspaces apart from the monitor's own.
@@ -159,11 +147,11 @@ BarWidget {
         Layout.topMargin: firstGuest && root.vertical ? Style.space(6) : 0
 
         bar: root.bar
-        text: root.niri && workspace && workspace.name ? workspace.name : (slot === root.slots ? "0" : String(slot))
+        text: slot === root.slots ? "0" : String(slot)
         opacity: shown ? 1 : (occupied ? 0.75 : 0.45)
         horizontalMargin: 6
         verticalPadding: 6
-        fixedWidth: root.vertical ? root.barSize : (root.niri && workspace && workspace.name ? -1 : Style.space(20))
+        fixedWidth: root.vertical ? root.barSize : Style.space(20)
         fixedHeight: root.barSize
         onPressed: function() {
           if (!shown) root.focusWorkspace(modelData)

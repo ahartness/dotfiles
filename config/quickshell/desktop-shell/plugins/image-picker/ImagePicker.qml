@@ -573,6 +573,7 @@ Item {
   FileView {
     id: themeNameFile
     path: root.stateHome + "/omarchy/current/theme.name"
+    printErrors: false
     watchChanges: true
     onFileChanged: {
       reload()

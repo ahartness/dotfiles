@@ -738,7 +738,10 @@ QtObject {
 
   property Process localPluginWatcher: Process {
     command: [
-      "inotifywait",
+      "sh",
+      "-c",
+      'command -v inotifywait >/dev/null 2>&1 || exit 127; exec inotifywait "$@"',
+      "plugin-watch",
       "-m",
       "-r",
       "-q",
@@ -754,8 +757,8 @@ QtObject {
         if (pluginId) registry.localPluginChanged(pluginId)
       }
     }
-    onExited: {
-      if (!registry.destroying) localPluginWatcherRestart.restart()
+    onExited: function(exitCode) {
+      if (!registry.destroying && exitCode !== 127) localPluginWatcherRestart.restart()
     }
   }
 

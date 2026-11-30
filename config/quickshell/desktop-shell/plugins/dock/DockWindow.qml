@@ -26,9 +26,7 @@ PanelWindow {
   readonly property string position: dock ? dock.position : "bottom"
   readonly property bool vertical: dock ? dock.vertical : false
   readonly property var monitor: Hyprland.monitorFor(screen)
-  readonly property var workspace: NiriWorkspaces.available
-    ? NiriWorkspaces.workspaces.find(workspace => window.screen && workspace.output === window.screen.name && workspace.is_active) || null
-    : (monitor ? monitor.activeWorkspace : null)
+  readonly property var workspace: monitor ? monitor.activeWorkspace : null
   readonly property int workspaceId: workspace ? workspace.id : -1
   // The most fullscreen window on the workspace, as Hyprland counts it: 1 is
   // maximized, and 2 or 3 fullscreen.
@@ -55,7 +53,6 @@ PanelWindow {
   // Whether the workspace has a window on it. One minimized to the dock waits
   // on a workspace of its own, so it does not count.
   readonly property bool occupied: {
-    if (NiriWorkspaces.available) return !!workspace && workspace.active_window_id != null
     var toplevels = Hyprland.toplevels.values
     for (var i = 0; i < toplevels.length; i++) {
       if (toplevels[i].workspace && toplevels[i].workspace.id === workspaceId) return true
