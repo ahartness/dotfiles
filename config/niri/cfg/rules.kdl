@@ -17,7 +17,7 @@
     }
 
     layer-rule {
-        match namespace="^noctalia-wallpaper*"
+        match namespace="^omarchy-background$"
         place-within-backdrop true
     }
 

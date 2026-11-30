@@ -60,13 +60,6 @@ hl.window_rule({
 	float = true,
 })
 
-hl.layer_rule({
-	name = "noctalia",
-	match = {
-		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)$",
-	},
-})
-
 hl.window_rule({
 	name = "qbittorrent secondary float",
 	match = {
