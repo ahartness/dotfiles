@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "dotfiles.sports",
+  "name": "Chicago Sports & Formula 1",
+  "version": "1.0.0",
+  "description": "Upcoming Bears, Cubs, Blackhawks games and Formula 1 races",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "Sports.qml"},
+  "barWidget": {
+    "displayName": "Chicago Sports & Formula 1",
+    "description": "Upcoming games and races, with local start times",
+    "category": "Info",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}

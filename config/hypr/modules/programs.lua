@@ -8,8 +8,8 @@ hl.env("FILE_MANAGER", "nautilus")
 hl.env("BROWSER", "firefox")
 
 return {
-	terminal = "kitty",
-	fileManager = "nautilus",
+	terminal = "ghostty",
+	fileManager = "dolphin",
 	browser = "firefox",
 	notes = "obsidian",
 	mail = "proton-mail",

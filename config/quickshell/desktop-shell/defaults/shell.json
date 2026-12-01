@@ -31,6 +31,30 @@
       "centerEnd": [],
       "right": [
         {
+          "id": "dotfiles.sports"
+        },
+        {
+          "id": "dotfiles.load",
+          "type": "command",
+          "exec": "python3 ~/.config/quickshell/desktop-shell/helpers/bar-stats.py load",
+          "interval": 5,
+          "onClick": "ghostty -e btop"
+        },
+        {
+          "id": "dotfiles.memory",
+          "type": "command",
+          "exec": "python3 ~/.config/quickshell/desktop-shell/helpers/bar-stats.py memory",
+          "interval": 5,
+          "onClick": "ghostty -e btop"
+        },
+        {
+          "id": "dotfiles.disk",
+          "type": "command",
+          "exec": "python3 ~/.config/quickshell/desktop-shell/helpers/bar-stats.py disk",
+          "interval": 60,
+          "onClick": "ghostty -e btop"
+        },
+        {
           "id": "omarchy.tray"
         },
         {
@@ -46,7 +70,7 @@
           "id": "omarchy.audio"
         },
         {
-          "id": "dotfiles.ai-tokens"
+          "id": "dotfiles.nordvpn"
         },
         {
           "id": "omarchy.power"

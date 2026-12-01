@@ -7,7 +7,11 @@ local programs = require("modules.programs")
 local mainMod = "SUPER"
 local shellIpc = "quickshell -c desktop-shell ipc call shell "
 
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(shellIpc .. "apps"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(shellIpc .. [[toggle omarchy.menu '{"menu":"root"}']]), { description = "Command menu" })
+hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd(shellIpc .. "apps"), { description = "Application launcher" })
+
+hl.bind(mainMod .. " + CTRL + E", hl.dsp.exec_cmd(shellIpc .. "toggle omarchy.emojis '{}'"), { description = "Emoji picker" })
+hl.bind(mainMod .. " + CTRL + V", hl.dsp.exec_cmd(shellIpc .. "clipboard"), { description = "Clipboard history" })
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd(shellIpc .. "session"))
 hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("swaylock"))
 
@@ -39,10 +43,17 @@ hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen
 
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit())
 
--- Screen shot using grim and slurp, then pipe to swappy for editing
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
+-- Open the editor only after a region was selected and captured successfully.
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd([[
+	region=$(slurp) || exit 0
+	[ -n "$region" ] || exit 0
+	image=$(mktemp) || exit 1
+	trap 'rm -f "$image"' EXIT
+	grim -g "$region" "$image" && swappy -f "$image"
+]]), { description = "Edit a screenshot region" })
 
-hl.bind("PRINT", hl.dsp.exec_cmd([[
+-- Require a modifier to avoid accidental region selection from Print alone.
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd([[
 	region=$(slurp) || exit 0
 	[ -n "$region" ] || exit 0
 	image=$(mktemp) || exit 1

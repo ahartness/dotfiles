@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "dotfiles.nordvpn",
+  "name": "NordVPN",
+  "version": "1.0.0",
+  "description": "Local NordVPN connection status",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "NordVpn.qml"},
+  "barWidget": {
+    "displayName": "NordVPN",
+    "description": "Shows whether NordVPN is connected",
+    "category": "Info",
+    "allowMultiple": false
+  }
+}

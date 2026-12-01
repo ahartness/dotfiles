@@ -69,7 +69,8 @@ commitments to migrate them.
 <!-- Check off completed items and include a commit or short implementation note. -->
 
 - [x] Tmux zoom status indicator in the existing status bar
-- [x] AI Tokens widget for local Codex usage in Quickshell
+- [x] Codex Limits widget for remaining account allowance in Quickshell
+- [x] Quickshell command menu, emoji picker, and clipboard history
 
 ### Rejected or deferred
 
@@ -134,14 +135,24 @@ Copy this section for each feature being worked on:
 - **Test and verification** — Lua syntax and the Hyprland 0.57.2 config parser passed with a temporary monitor module stub. Stubbed shell commands verified a successful copy, cancellation, capture failure, and cleanup. The targeted linker dry run confirmed the existing `hypr` target.
 - **Follow-up** — In Hyprland, press `Print` and paste the result into an app that accepts images.
 
-### AI Tokens widget for Quickshell
+### Codex Limits widget for Quickshell
 
-- **Status** — Migrated for locally recorded Codex usage.
-- **Omarchy source** — `omarchy/shell/plugins/agents/collectors.py` from the bundled shell snapshot at `8265a54909d46fde3b4cf59ca9bdad25a66c44bc`.
+- **Status** — Migrated for remaining Codex account allowance.
+- **Omarchy source** — `omarchy/bin/omarchy-agent-usage-codex` at `5b024bd9a` uses the Codex CLI app-server's `account/rateLimits/read` method.
 - **Dotfiles destination** — `config/quickshell/desktop-shell/plugins/ai-tokens/` and the default bar layout in `config/quickshell/desktop-shell/defaults/shell.json`.
-- **Dependencies** — Quickshell, Python 3.11 or newer, and locally recorded Codex sessions. Compressed logs require Python 3.14 or newer.
-- **Local changes** — Reused the bundled Codex log reader to show today's separate input, cached, and output counts. One shared service polls while the widget is on the bar. It uses the collector's local cache and makes no account or API requests.
-- **Test and verification** — Nested Hyprland confirmed that the default bar loaded and displayed the widget. A synthetic fixture verified today's counts, duplicate exclusion, and exclusion of previous-day usage. A separate run checked the no-logs result.
+- **Dependencies** — Quickshell, Python 3, and the Codex CLI signed in with ChatGPT. Fetching limits needs a network connection.
+- **Local changes** — The bar shows the percentage of allowance left and prefers the account's weekly window. Click to refresh and see all available windows, local reset times, and a link to the usage dashboard. The widget slot keeps its existing ID for saved layouts.
+- **Test and verification** — The signed-in CLI returned 5-hour and weekly windows. Synthetic app-server replies verified monthly and model-specific windows, spend limits, compatibility with older replies, and the sign-in state.
+
+### Quickshell command menu and launcher tools
+
+- **Status** — Migrated.
+- **Omarchy source** — `default/hypr/bindings/{utilities,clipboard}.lua`, `default/omarchy/omarchy-menu.jsonc`, `shell/plugins/{menu,emojis,clipboard}/`, and `bin/omarchy-menu-emoji-insert` at `5b024bd9a`.
+- **Dotfiles destination** — `config/hypr/modules/keybindings.lua` and the menu, emoji, and clipboard integration under `config/quickshell/desktop-shell/`.
+- **Dependencies** — The existing Quickshell desktop and Hyprland. Emoji copying uses `wl-copy`. Clipboard history also needs `wl-paste`, `jq`, Perl, Python 3, and `setpriv`. The calculator row appears if Kitty and `qalc` are installed.
+- **Local changes** — Super+Space opens the command menu. Super+Alt+Space opens Apps directly. Tools provides emoji, clipboard history, and calculator actions alongside the existing settings and session menus. The two pickers copy the selection for manual paste. Clipboard recording is opt-in and stores local history under `${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles-quickshell`.
+- **Test and verification** — Hyprland parsed the linked configuration. Nested Hyprland confirmed the menu and app list, launched the calculator, copied an emoji, and restored synthetic multiline text and PNG entries byte-for-byte.
+- **Follow-up** — Check the key chords in the target Hyprland session and enable clipboard recording if desired. Omarchy's appearance, installation, removal, update, and other host-specific actions remain separate migrations.
 
 ### Quickshell desktop shell for Hyprland
 
@@ -163,7 +174,7 @@ All 319 files from the reference `shell/` tree are present, including 44 plugin 
 | Session services | The menu locks before its own suspend command. Automatic idle lock and locking for other suspend or lid-close paths need session integration. The archived Noctalia configuration enabled a Polkit agent. Verify whether the target session supplies one. Omarchy's shell supervisor and clock resync timer are also outside the port. |
 | Default UI actions | The launcher and app grid still offer removal through the missing `omarchy-remove-launcher-entry` helper. The battery panel reads basic UPower data but queries missing status and profile helpers when open. Middle-click on the clock still calls `omarchy-menu-timezone`. |
 | Compositor behavior | Verify the existing workspace bindings and bar indicators with multiple monitors. Per-monitor workspace allocation and layout switching are separate features. |
-| Widget parity | Ten widgets from Omarchy's default bar are outside the local default layout. Network, Bluetooth, display, keyboard layout, updates, world clock, weather, camera, agents, and MV7+ need individual verification or backend work. Clipboard history, image and theme selection, and reminders also retain Omarchy helper calls. The optional input-method watcher and startup cover reference unbundled files at `default/input-methods/indicator.py` and `default/splash/ui/Logo.qml`. |
+| Widget parity | Ten widgets from Omarchy's default bar are outside the local default layout. Network, Bluetooth, display, keyboard layout, updates, world clock, weather, camera, agents, and MV7+ need individual verification or backend work. Image and theme selection and reminders also retain Omarchy helper calls. The optional input-method watcher and startup cover reference unbundled files at `default/input-methods/indicator.py` and `default/splash/ui/Logo.qml`. |
 | Noctalia workflows | The archived config enabled display switching, NordVPN, Arch updates, timer, and Polkit plugins. Confirm which of those workflows need replacements. The OnePassword launcher was already disabled. |
 
 ## Suggested workflow

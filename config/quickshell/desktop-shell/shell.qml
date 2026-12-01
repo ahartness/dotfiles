@@ -1824,6 +1824,15 @@ ShellRoot {
       shell.toggle("omarchy.menu", JSON.stringify({ menu: "system" }))
     }
 
+    function clipboard(): void {
+      if (shell.pluginRegistry.isEnabled("omarchy.clipboard")) {
+        shell.toggle("omarchy.clipboard", "{}")
+      } else {
+        Quickshell.execDetached(["notify-send", "Clipboard history is off",
+          "See the desktop-shell README to enable local clipboard recording."])
+      }
+    }
+
     function prepareThemeIntro(fromPath: string, token: string, colorsB64: string, shellB64: string): void {
       shell.bootIntro.prepareTheme(fromPath, token, colorsB64, shellB64)
     }

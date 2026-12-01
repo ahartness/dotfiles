@@ -62,12 +62,16 @@ Expect `ok` from `ping` and entries such as `omarchy.clock`,
 
 | Area | Expected behavior |
 | --- | --- |
-| Launcher | Super+Space opens the app list. Search for and launch an installed app. Escape closes the list. |
+| Command menu | Super+Space opens Apps, Tools, Settings, and System. Type a tool name to find it from the root menu. Escape closes the menu. |
+| Application launcher | Super+Alt+Space opens the app list. Search for and launch an installed app. |
+| Emoji picker | Search for Emoji Picker in the command menu or press Super+Ctrl+E. Select an emoji and paste it into an app. |
+| Clipboard history | Enable the plugin as described in the README. Copy two test values. Press Super+Ctrl+V, search for the older value, choose it, and paste to confirm the original contents. |
 | Session menu | Super+Shift+Q opens the session actions. Escape dismisses the menu. |
 | Clock and calendar | Left-click opens the calendar, month navigation works, and right-click cycles the clock format. |
 | Workspaces and outputs | With two monitors attached, click and scroll workspace controls on each bar. Check that the active workspace follows each output. Disconnect and reconnect an external monitor and confirm the bar follows it. |
 | Tray and notifications | Open a tray app's menu. Run `notify-send "Quickshell test" "Notification from the smoke test"` and confirm the toast appears. |
 | Audio, media, and brightness | Play media, then test volume up/down, mute, next or play/pause, and brightness on hardware with backlight controls. Check both the actual change and the bar status. |
+| Codex limits | With the Codex CLI signed in, click the Codex bar label. Compare the remaining percentages and local reset times with `/status` or the usage dashboard. Check that the bar shows the weekly percentage when available. Click outside to dismiss the popup. |
 | Dock | Check that pinned apps launch. Check running-app grouping and fullscreen behavior. |
 | Lock and suspend | Save your work, then use Super+Alt+L and unlock successfully. After that passes, try **Suspend** from the session menu and verify that the session is locked when you resume. |
 | Wallpaper | If `DOTFILES_WALLPAPER` is set to an absolute image path in the compositor environment, confirm the image appears on each output. |
@@ -84,7 +88,7 @@ Install `inotifywait` from `inotify-tools` if you want automatic reloads for
 local plugin edits. Plugins are still discovered at startup without the watcher.
 
 App removal, the clock's middle-click timezone picker, advanced power
-controls, clipboard history, and other optional widgets can require Omarchy
+controls, and other optional widgets can require Omarchy
 helpers. The session menu's suspend action has its own lock step. Idle lock,
 lid-close locking, and other suspend paths are separate integration work.
 The [desktop-shell README](desktop-shell/README.md#plugins) tracks the bundled

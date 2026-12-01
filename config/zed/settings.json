@@ -10,10 +10,6 @@
   "cli_default_open_behavior": "existing_window",
   "agent_servers": {
     "codex-acp": {
-      "default_config_options": {
-        "reasoning_effort": "medium",
-        "model": "gpt-6.2-sol"
-      },
       "type": "registry"
     }
   },
@@ -47,12 +43,17 @@
   "soft_wrap": "bounded",
   "preferred_line_length": 120,
   "show_wrap_guides": true,
-  "wrap_guides": [100, 120],
+  "wrap_guides": [
+    100,
+    120
+  ],
   "ui_font_size": 16,
   // "buffer_font_family": "JetBrainsMono Nerd Font",
   "buffer_font_family": ".ZedMono",
   "buffer_font_size": 14.0,
-  "buffer_line_height": { "custom": 1.5714285714 }, // 22 px at a 14 px font size
+  "buffer_line_height": {
+    "custom": 1.5714285714
+  }, // 22 px at a 14 px font size
   "buffer_font_features": {
     "calt": true,
     "liga": true
@@ -81,9 +82,16 @@
   },
   "languages": {
     // Override bundled language defaults that take precedence over global settings.
-    "Astro": { "format_on_save": "off" },
-    "Git Commit": { "soft_wrap": "bounded", "preferred_line_length": 120 },
-    "Go": { "format_on_save": "off" },
+    "Astro": {
+      "format_on_save": "off"
+    },
+    "Git Commit": {
+      "soft_wrap": "bounded",
+      "preferred_line_length": 120
+    },
+    "Go": {
+      "format_on_save": "off"
+    },
     "JSONC": {
       "formatter": {
         "language_server": {
@@ -91,10 +99,18 @@
         }
       }
     },
-    "Markdown": { "soft_wrap": "bounded" },
-    "Plain Text": { "soft_wrap": "bounded" },
-    "Rust": { "format_on_save": "off" },
-    "Zig": { "format_on_save": "off" }
+    "Markdown": {
+      "soft_wrap": "bounded"
+    },
+    "Plain Text": {
+      "soft_wrap": "bounded"
+    },
+    "Rust": {
+      "format_on_save": "off"
+    },
+    "Zig": {
+      "format_on_save": "off"
+    }
   },
   "auto_install_extensions": {
     "vague": true

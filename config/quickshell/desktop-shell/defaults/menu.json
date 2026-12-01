@@ -1,6 +1,11 @@
 {
   "apps": { "icon": "󰀻", "label": "Applications", "provider": "apps" },
+  "tools": { "icon": "󱓞", "label": "Tools" },
+  "tools.emoji": { "icon": "", "label": "Emoji Picker", "when": "command -v wl-copy", "action": "quickshell -c desktop-shell ipc call shell summon omarchy.emojis '{}'" },
+  "tools.clipboard": { "icon": "󰅇", "label": "Clipboard History", "when": "command -v wl-paste && command -v wl-copy && command -v jq && command -v perl && command -v setpriv && command -v python3", "action": "quickshell -c desktop-shell ipc call shell clipboard" },
+  "tools.calculator": { "icon": "󰃬", "label": "Calculator", "when": "command -v qalc && command -v kitty", "action": "kitty -e qalc" },
   "settings": { "icon": "", "label": "Settings" },
+  "settings.bar": { "label": "Bar Widgets", "when": "command -v ghostty && command -v python3", "action": "ghostty -e python3 ~/.config/quickshell/desktop-shell/helpers/bar-config.py" },
   "settings.audio": { "label": "Audio", "when": "command -v pavucontrol", "action": "pavucontrol" },
   "settings.network": { "label": "Network", "when": "command -v nm-connection-editor", "action": "nm-connection-editor" },
   "settings.bluetooth": { "label": "Bluetooth", "when": "command -v blueman-manager", "action": "blueman-manager" },

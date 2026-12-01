@@ -25,8 +25,9 @@ Item {
   property bool textWatcherEmpty: false
   property bool imageWatcherEmpty: false
 
-  property string historyPath: Quickshell.env("HOME") + "/.local/state/omarchy/clipboard-history.json"
-  readonly property string imageDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/omarchy/clipboard-images"
+  readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/dotfiles-quickshell"
+  readonly property string historyPath: stateDir + "/clipboard-history.json"
+  readonly property string imageDir: stateDir + "/clipboard-images"
   property string captureScript: root.omarchyPath + "/plugins/clipboard/capture.sh"
   property string persistScript: root.omarchyPath + "/plugins/clipboard/persist.sh"
   property string sweepScript: root.omarchyPath + "/plugins/clipboard/sweep.sh"
@@ -156,12 +157,8 @@ Item {
 
   // Text goes over stdin as JSON so it stays out of argv and keeps its NUL bytes.
   function persistEntry(entry) {
-    var isText = entry.type === "text"
     root.expectingPersistedKey = ClipboardHistory.entryKey(entry)
-    persistProc.payload = isText ? JSON.stringify(entry.text) : ""
-    persistProc.stdinEnabled = isText
-    persistProc.command = isText ? [root.persistScript, "text"] : [root.persistScript, "image", entry.mime, entry.path]
-    persistProc.running = true
+    persistProc.copy(entry, false)
   }
 
   function handleWatcherEmpty(source) {
@@ -343,47 +340,12 @@ Item {
   }
 
   function activateIndex(index) {
-    if (index < 0 || index >= displayModel.count) return
+    if (index < 0 || index >= displayModel.count || selectionProc.running) return
     var row = displayModel.get(index)
-    root.applySelected(row)
-  }
-
-  function copyIndex(index) {
-    if (index < 0 || index >= displayModel.count) return
-    var row = displayModel.get(index)
-    root.copySelected(row)
-  }
-
-  function openIndex(index) {
-    if (index < 0 || index >= displayModel.count) return
-    var row = displayModel.get(index)
-    root.openSelected(row)
-  }
-
-  function applySelected(row) {
-    if (!row) return
-    root.opened = false
-    if (row.entryType === "image") {
-      Quickshell.execDetached([root.omarchyPath + "/bin/omarchy-clipboard-paste-file", row.mime, row.path])
-    } else if (row.fullText) {
-      Quickshell.execDetached([root.omarchyPath + "/bin/omarchy-clipboard-paste-text", "--shift-insert", "--history-index", String(row.historyIndex)])
-    }
-  }
-
-  function copySelected(row) {
-    if (!row) return
-    root.opened = false
-    if (row.entryType === "image") {
-      Quickshell.execDetached([root.omarchyPath + "/bin/omarchy-clipboard-paste-file", "--copy-only", row.mime, row.path])
-    } else if (row.fullText) {
-      Quickshell.execDetached([root.omarchyPath + "/bin/omarchy-clipboard-paste-text", "--copy-only", "--history-index", String(row.historyIndex)])
-    }
-  }
-
-  function openSelected(row) {
-    if (!row) return
-    root.opened = false
-    Quickshell.execDetached([root.omarchyPath + "/bin/omarchy-clipboard-open", "--history-index", String(row.historyIndex)])
+    var entry = root.history[row.historyIndex]
+    if (!entry) return
+    root.close()
+    selectionProc.copy(entry, true)
   }
 
   Component.onCompleted: initProc.running = true
@@ -405,7 +367,7 @@ Item {
 
   // Sole writer: atomicWrites preserves the 0600 mode prepared by initProc,
   // and omitting watchChanges avoids re-reading and re-parsing history on our
-  // own writes or unrelated changes under ~/.local/state/omarchy.
+  // own writes or unrelated changes in the state directory.
   FileView {
     id: historyFile
     path: root.historyReady ? root.historyPath : ""
@@ -415,23 +377,21 @@ Item {
     onLoadFailed: if (root.historyReady) root.loadHistory("[]")
   }
 
-  // Prepare the private history file at 0600, reap watchers left behind by a
-  // previous shell instance, then load history and start our own watchers.
-  // The pdeathsig on the watchers makes the kernel kill them whenever the
-  // shell exits, however it exits, so no further lifecycle management.
+  // Prepare the private history file at 0600 before starting the watchers.
+  // The pdeathsig stops them when this shell exits.
   Process {
     id: initProc
     command: ["bash", "-c",
       "umask 077\n" +
       "file=$1; dir=$2; sweep=$3\n" +
-      "mkdir -p -- \"$(dirname -- \"$file\")\" || true\n" +
-      "if [[ -L $file ]]; then rm -f -- \"$file\"; fi\n" +
+      "mkdir -p -- \"$(dirname -- \"$file\")\" || exit 1\n" +
+      "if [[ -L $file || ( -e $file && ! -f $file ) ]]; then exit 1; fi\n" +
       "had_history=0\n" +
-      "if [[ -f $file ]]; then chmod 600 -- \"$file\"; had_history=1; elif [[ ! -e $file ]]; then printf '[]\\n' >\"$file\"; fi\n" +
-      "pkill -f 'wl-paste .*--watch .*/shell/plugins/clipboard/capture\\.sh' || true\n" +
+      "if [[ -f $file ]]; then chmod 600 -- \"$file\" || exit 1; had_history=1; else printf '[]\\n' >\"$file\" || exit 1; fi\n" +
       "if (( had_history )) && [[ -d $dir ]]; then \"$sweep\" \"$file\" \"$dir\" || true; fi\n",
       "omarchy-clipboard-init", root.historyPath, root.imageDir, root.sweepScript]
-    onExited: {
+    onExited: function(exitCode, exitStatus) {
+      if (exitCode !== 0 || exitStatus !== 0) return
       root.historyReady = true
       currentProc.running = true
       textWatchProc.running = true
@@ -472,12 +432,18 @@ Item {
     }
   }
 
-  // Re-offers the dropped selection via persist.sh after the source app exits,
-  // only when the live Wayland clipboard is still empty. A restore that was
-  // skipped or failed has no echo to wait for.
-  Process {
-    id: persistProc
+  component SelectionWriter: Process {
     property string payload: ""
+
+    function copy(entry, replace) {
+      var isText = entry.type === "text"
+      var args = isText ? ["text"] : ["image", entry.mime, entry.path]
+      payload = isText ? JSON.stringify(entry.text) : ""
+      stdinEnabled = isText
+      command = [root.persistScript].concat(replace ? ["--replace"] : [], args)
+      running = true
+    }
+
     onStarted: {
       if (stdinEnabled) {
         write(payload)
@@ -485,6 +451,13 @@ Item {
         stdinEnabled = false
       }
     }
+  }
+
+  SelectionWriter { id: selectionProc }
+
+  // A restore that was skipped or failed has no echo to wait for.
+  SelectionWriter {
+    id: persistProc
     onExited: function(exitCode) { if (exitCode !== 0) root.expectingPersistedKey = "" }
   }
 
@@ -571,9 +544,7 @@ Item {
             root.selectAbsolute(displayModel.count - 1)
             event.accepted = true
           } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-            if (root.cursorActive && (event.modifiers & Qt.AltModifier)) root.openIndex(root.selectedIndex)
-            else if (root.cursorActive && (event.modifiers & Qt.ShiftModifier)) root.copyIndex(root.selectedIndex)
-            else if (root.cursorActive) root.activateIndex(root.selectedIndex)
+            if (root.cursorActive) root.activateIndex(root.selectedIndex)
             else if (displayModel.count > 0) root.cursorActive = true
             event.accepted = true
           } else if (event.text && event.text.length === 1 && event.text.charCodeAt(0) >= 32 && event.text.charCodeAt(0) !== 127) {
@@ -825,13 +796,7 @@ Item {
                 PreviewAction {
                   iconText: "󰆏"
                   text: Commons.I18n.t("common.copy")
-                  onClicked: root.copyIndex(root.selectedIndex)
-                }
-
-                PreviewAction {
-                  iconText: "󰏌"
-                  text: Commons.I18n.t("common.open")
-                  onClicked: root.openIndex(root.selectedIndex)
+                  onClicked: root.activateIndex(root.selectedIndex)
                 }
               }
             }
