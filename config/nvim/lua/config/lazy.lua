@@ -1,3 +1,6 @@
+-- Set to true and restart Neovim to enable Copilot and Sidekick next edit suggestions.
+vim.g.copilot_enabled = false
+
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local lazyrepo = "https://github.com/folke/lazy.nvim.git"

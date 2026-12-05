@@ -6,7 +6,11 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = function(_, opts)
----@diagnostic disable-next-line: undefined-doc-name
+      if not vim.g.copilot_enabled then
+        return
+      end
+
+      ---@diagnostic disable-next-line: undefined-doc-name
       local sk = LazyVim.opts("sidekick.nvim") ---@type sidekick.Config|{}
       if vim.tbl_get(sk, "nes", "enabled") ~= false then
         opts.servers = opts.servers or {}
@@ -59,7 +63,13 @@ return {
 
   {
     "folke/sidekick.nvim",
-    opts = function()
+    opts = function(_, opts)
+      if not vim.g.copilot_enabled then
+        opts.nes = opts.nes or {}
+        opts.nes.enabled = false
+        return
+      end
+
       -- Accept inline suggestions or next edits
       LazyVim.cmp.actions.ai_nes = function()
         local Nes = require("sidekick.nes")

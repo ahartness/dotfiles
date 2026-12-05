@@ -1,4 +1,8 @@
 ---@diagnostic disable: missing-fields, duplicate-set-field, undefined-global
+if not vim.g.copilot_enabled then
+  return {}
+end
+
 if lazyvim_docs then
   -- Native inline completions don't support being shown as regular completions
   vim.g.ai_cmp = false
