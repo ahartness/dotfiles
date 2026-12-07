@@ -76,7 +76,7 @@ hl.window_rule({
 	name = "qbittorrent secondary float",
 	match = {
 		class = "org.qbittorrent.qBittorrent",
-		title = "negative:^(.*qBittorrent.*|Remove torrent\\(s\\))$",
+		title = "negative:^(.*qBittorrent.*|Remove torrent\\(s\\)|Download from URLs)$",
 	},
 	float = true,
 	center = true,
