@@ -47,10 +47,10 @@
     100,
     120
   ],
-  "ui_font_size": 16,
+  "ui_font_size": 18,
   // "buffer_font_family": "JetBrainsMono Nerd Font",
   "buffer_font_family": ".ZedMono",
-  "buffer_font_size": 14.0,
+  "buffer_font_size": 16.0,
   "buffer_line_height": {
     "custom": 1.5714285714
   }, // 22 px at a 14 px font size
