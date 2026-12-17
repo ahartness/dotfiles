@@ -1,6 +1,6 @@
 # Omarchy Papercraft icons
 
-These 19 SVG templates use the active Omarchy theme’s colors. Select Nord for the original look. The templates override individual Papercraft icons and leave the rest of the set in place.
+These 21 SVG templates use the active Omarchy theme’s colors. Select Nord for the original look. The templates override individual Papercraft icons and leave the rest of the set in place.
 
 ## Install on another Omarchy computer
 
@@ -40,8 +40,10 @@ Open the launcher and check an installed app such as VLC. The templates do not i
 | Plex | `plex` |
 | Proton Mail | `proton-mail` |
 | qBittorrent | `qbittorrent` |
+| SamRewritten | `samrewritten-adw` |
 | Shelly | `shelly` |
 | Solaar | `solaar` |
+| The Binding of Isaac: Rebirth | `steam_icon_250900` |
 | VLC | `vlc` |
 | Warframe | `steam_icon_230410` |
 | Winetricks | `winetricks` |
