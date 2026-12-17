@@ -7,5 +7,5 @@
 </defs>
 <rect x="58" y="69" width="396" height="396" rx="68" fill="{{ icon_shadow }}"/>
 <rect x="58" y="58" width="396" height="396" rx="68" fill="url(#main)"/>
-<path fill="{{ icon_paper }}" d="M172 124H249L335 256 249 388H172L258 256Z"/>
+<path fill="{{ icon_mark }}" d="M172 124H249L335 256 249 388H172L258 256Z"/>
 </svg>

@@ -16,5 +16,5 @@ M411 306C403 273 340 281 316 310Q291 340 292 397C293 449 406 365 411 306Z"/>
 <path fill="{{ icon_paper }}" d="M159 234Q256 176 353 234L366 286Q296 286 291 375H221Q216 286 146 286Z"/>
 <circle cx="256" cy="257" r="52" fill="{{ icon_main_end }}"/>
 <circle cx="256" cy="257" r="41" fill="{{ icon_shadow }}"/>
-<path d="M243 51H269V87H243Z" fill="{{ icon_paper }}"/>
+<path d="M243 51H269V87H243Z" fill="{{ icon_mark }}"/>
 </svg>

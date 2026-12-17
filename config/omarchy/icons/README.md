@@ -1,6 +1,6 @@
 # Omarchy Papercraft icons
 
-These 21 SVG templates use the active Omarchy theme’s colors. Select Nord for the original look. The templates override individual Papercraft icons and leave the rest of the set in place.
+These 24 SVG templates use the active Omarchy theme’s colors. The `icon_mark` accent matches Ghostty and Files. In Nord it renders as gold (`#ebcb8b`). The templates override individual Papercraft icons and leave the rest of the set in place.
 
 ## Install on another Omarchy computer
 
@@ -29,11 +29,13 @@ Open the launcher and check an installed app such as VLC. The templates do not i
 | Assetto Corsa Competizione | `steam_icon_805550` |
 | Balatro | `steam_icon_2379780` |
 | Chess | `chess` |
+| Counter-Strike 2 | `steam_icon_730` |
 | Dead Cells | `steam_icon_588650` |
 | Deadzone: Rogue | `steam_icon_3228590` |
 | Deep Rock Galactic: Survivor | `steam_icon_2321470` |
 | Epic Games Launcher | `EpicGamesLauncher` |
 | Godot Engine Mono | `godot-mono` |
+| Grand Theft Auto V Legacy | `steam_icon_271590` |
 | Jagex Launcher | `jagex-launcher` |
 | Oversteer | `io.github.berarma.Oversteer` |
 | Path of Exile 2 | `steam_icon_2694490` |
@@ -44,6 +46,7 @@ Open the launcher and check an installed app such as VLC. The templates do not i
 | Shelly | `shelly` |
 | Solaar | `solaar` |
 | The Binding of Isaac: Rebirth | `steam_icon_250900` |
+| The Elder Scrolls IV: Oblivion Remastered | `steam_icon_2623190` |
 | VLC | `vlc` |
 | Warframe | `steam_icon_230410` |
 | Winetricks | `winetricks` |

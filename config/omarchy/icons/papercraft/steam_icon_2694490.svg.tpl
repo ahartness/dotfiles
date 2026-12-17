@@ -13,7 +13,7 @@
 <use href="#crest" y="11" fill="{{ icon_shadow }}"/>
 <use href="#crest" fill="url(#main)"/>
 <path fill="{{ icon_shadow }}" opacity=".65" d="M107 186L256 96 405 186V302L256 378 107 302Z"/>
-<path fill="{{ icon_paper }}" d="M125 70H211L181 115 151 134Q148 93 125 70M387 70H301L331 115 361 134Q364 93 387 70M256 85L278 116 256 147 234 116Z"/>
+<path fill="{{ icon_mark }}" d="M125 70H211L181 115 151 134Q148 93 125 70M387 70H301L331 115 361 134Q364 93 387 70M256 85L278 116 256 147 234 116Z"/>
 <g fill="{{ icon_paper }}">
 <use href="#p"/>
 <path fill-rule="evenodd" d="M256 215C313 215 313 316 256 316S199 215 256 215ZM256 232C227 232 227 299 256 299S285 232 256 232Z"/>
