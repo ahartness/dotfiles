@@ -5,6 +5,12 @@
       "alignment": "left",
       "segments": [
         {
+          "foreground": "#FFFFFF",
+          "style": "plain",
+          "template": "{{ if .SSHSession }}{{ .UserName }}@{{ .HostName }} {{ end }}",
+          "type": "session"
+        },
+        {
           "foreground": "#87FF00",
           "options": {
             "style": "folder"
@@ -30,7 +36,7 @@
             "tag_icon": ""
           },
           "style": "plain",
-          "template": "<#ffffff>git:(</>{{ .HEAD }}<#ffffff>)</>{{ if .Staging.Changed }}<#87FF00> \u25cf {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}<#D75F00> \u25cf {{ .Working.String }}</>{{ end }} ",
+          "template": "<#ffffff>git:(</>{{ .HEAD }}<#ffffff>)</>{{ if .Staging.Changed }}<#87FF00> ● {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}<#D75F00> ● {{ .Working.String }}</>{{ end }} ",
           "type": "git"
         },
         {

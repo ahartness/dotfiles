@@ -7,6 +7,9 @@ return {
     "neovim/nvim-lspconfig",
     opts = function(_, opts)
       if not vim.g.copilot_enabled then
+        -- Mason otherwise auto-enables an already installed Copilot LSP server.
+        opts.servers = opts.servers or {}
+        opts.servers.copilot = { enabled = false }
         return
       end
 
