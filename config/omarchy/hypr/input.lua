@@ -1,6 +1,12 @@
 -- Keep only your personal input overrides here. Uncommented settings below
 -- replace Omarchy's defaults.
 
+hl.config({
+	input = {
+		kb_options = "caps:escape,shift:both_capslock",
+	},
+})
+
 -- Keyboard layout and options.
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/#input
 -- hl.config({
@@ -64,7 +70,7 @@
 o.window("org.samrewritten.SamRewritten", { center = true, size = { 1200, 850 }, float = true })
 
 hl.window_rule({
-  name = "qbittorrent secondary float",
+	name = "qbittorrent secondary float",
 	match = {
 		class = "org.qbittorrent.qBittorrent",
 		title = "negative:^(.*qBittorrent.*|Remove torrent\\(s\\)|Download from URLs)$",
