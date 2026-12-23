@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<title>Winetricks</title>
-<defs>
-<linearGradient id="main" x2="1" y2="1">
-<stop stop-color="{{ icon_main }}"/><stop offset="1" stop-color="{{ icon_main_end }}"/>
-</linearGradient>
-</defs><g transform="translate(0 11)"><path fill="{{ icon_shadow }}" fill-rule="evenodd" d="M91 176Q150 156 209 176L227 268Q235 318 163 349V408Q209 412 213 432Q150 453 87 432Q91 412 137 408V349Q65 318 73 268Z"/><rect x="333" y="68" width="48" height="395" rx="14" transform="rotate(29 357 265)" fill="{{ icon_shadow }}"/></g><path fill="{{ icon_paper }}" fill-rule="evenodd" d="M91 176Q150 156 209 176L227 268Q235 318 163 349V408Q209 412 213 432Q150 453 87 432Q91 412 137 408V349Q65 318 73 268Z"/><rect x="333" y="68" width="48" height="395" rx="14" transform="rotate(29 357 265)" fill="url(#main)"/><path fill="url(#main)" fill-rule="evenodd" d="M94 252Q148 239 206 252Q224 303 150 331Q76 303 94 252Z"/><ellipse cx="150" cy="182" rx="48" ry="7" fill="{{ icon_shadow }}"/><rect x="333" y="68" width="48" height="101" rx="12" transform="rotate(29 357 265)" fill="{{ icon_paper }}"/><path fill="{{ icon_mark }}" fill-rule="evenodd" d="M296 52Q302 109 347 116Q302 122 296 172Q290 122 245 116Q290 109 296 52ZM357 161L366 185 390 194 366 203 357 227 348 203 324 194 348 185Z"/></svg>

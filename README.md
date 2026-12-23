@@ -16,7 +16,7 @@ This repo is the source of truth for how I like my shell, editor, terminal, and 
 | `config/` | App configs that live under `~/.config` |
 | `vscode/` | VS Code settings |
 | `zed/` | Zed settings |
-| `omarchy/` | Archived (No Longer Using) |
+| `omarchy/` | Omarchy desktop and icons (Git submodule) |
 | `link-configs.sh` | Symlink helper for `~/.config` and root dotfiles |
 
 ## Using these configs
@@ -24,6 +24,14 @@ This repo is the source of truth for how I like my shell, editor, terminal, and 
 I use this repo to bootstrap or sync my own environment.
 
 The recommended way to link configs is with `link-configs.sh`.
+
+### Omarchy
+
+Clone with `git clone --recurse-submodules git@github.com:ahartness/dotfiles.git`. For an existing checkout run `git pull --recurse-submodules` and `git submodule update --init --recursive`.
+
+Run `./link-configs.sh omarchy` for desktop settings and icons, then `omarchy icons set Papercraft`. On Omarchy, both `--all` and `hypr` use this same installer, preserving local monitors and autostart. It uses ~/.config and always backs up conflicts, even with --force. Optional launchers and plugin instructions are in [the submodule guide](omarchy/README.md).
+
+Commit and push changes inside omarchy first. Then stage the new revision with `git add omarchy` in this repo, commit and push.
 
 ### `link-configs.sh`
 

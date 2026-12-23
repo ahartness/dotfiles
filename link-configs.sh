@@ -9,6 +9,10 @@ ROOT_FILE_CANDIDATES=(bashrc zshrc profile gitconfig tmux.conf)
 DRY_RUN=false
 FORCE=false
 LINK_ALL=false
+OMARCHY=false
+if [[ -d /usr/share/omarchy ]] || command -v omarchy >/dev/null; then
+  OMARCHY=true
+fi
 
 usage() {
   cat <<'EOF'
@@ -17,6 +21,7 @@ Usage:
 
 Examples:
   ./link-configs.sh hypr waybar nvim bashrc gitconfig
+  ./link-configs.sh omarchy
   ./link-configs.sh --all
   ./link-configs.sh --dry-run hypr
 
@@ -104,6 +109,26 @@ if [[ ${#ITEMS[@]} -eq 0 ]]; then
   exit 1
 fi
 
+# Keep the generic Hyprland tree away from Omarchy's machine-local files.
+generic=()
+install_omarchy=false
+if [[ $LINK_ALL == true && $OMARCHY == true ]]; then
+  install_omarchy=true
+fi
+for item in "${ITEMS[@]}"; do
+  if [[ $item == omarchy || ( $item == hypr && $OMARCHY == true ) ]]; then
+    install_omarchy=true
+  else
+    generic+=("$item")
+  fi
+done
+if [[ $install_omarchy == true ]]; then
+  if [[ ! -x $DOTFILES_DIR/omarchy/install.sh ]]; then
+    run_cmd git -C "$DOTFILES_DIR" submodule update --init -- omarchy
+  fi
+  run_cmd "$DOTFILES_DIR/omarchy/install.sh"
+fi
+ITEMS=("${generic[@]}")
 run_cmd mkdir -p "${TARGET_BASE}"
 
 timestamp="$(date +%Y%m%d%H%M%S)"
